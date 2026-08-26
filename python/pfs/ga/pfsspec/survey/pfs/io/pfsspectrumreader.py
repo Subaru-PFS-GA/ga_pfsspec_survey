@@ -234,6 +234,7 @@ class PfsSpectrumReader(SpectrumReader):
 
         # Covariances 
         # TODO: these are not used anywhere yet and empty in PfsCalibrated files
+        #       don't forget to convert from nJy to erg s-1 cm-2 A-1 if you use them
         spec.covar = data.covar
         spec.covar2 = data.covar2
 
