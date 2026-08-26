@@ -45,7 +45,7 @@ class XslSurveyReader(SurveyReader):
         files = []
         for f in ff:
             files.append({ 
-                'xsl_id': int(re.search('(\d+)', f).group(0)),
+                'xsl_id': int(re.search(r'(\d+)', f).group(0)),
                 'file_merged': f
                 })
 
