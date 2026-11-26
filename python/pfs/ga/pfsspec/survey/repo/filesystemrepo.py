@@ -267,7 +267,7 @@ class FileSystemRepo(Repo):
         values = {}
         for k, p in params.items():
             # Substitute the parameters in the format string with the values from the identity or defaults
-            if k in identity:
+            if k in identity and identity[k] is not None:
                 values[k] = p.format.format(identity[k])
                 values[f'{k}_'] = p.format.format(identity[k]).replace('/', '_')
             elif hasattr(self.defaults, k):

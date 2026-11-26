@@ -7,10 +7,10 @@ from .datamodel import *
 from ..repo import IntFilter, HexFilter, DateFilter, TimeFilter, StringFilter
 
 def load_PfsStar(identity, filename, dir):
-    return PfsStar.readFits(os.path.join(dir, filename))
+    return PfsStar.readFits(filename)
 
 def save_PfsStar(data, identity, filename, dir):
-    PfsStar.writeFits(data, os.path.join(dir, filename))
+    PfsStar.writeFits(data, filename)
 
 def load_PfsStarCatalog(identity, filename, dir):
     pass
