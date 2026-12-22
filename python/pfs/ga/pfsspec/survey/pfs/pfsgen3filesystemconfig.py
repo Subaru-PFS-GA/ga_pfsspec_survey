@@ -219,7 +219,7 @@ PfsGen3FileSystemConfig = SimpleNamespace(
             dir_format = [ '$datadir', '$rundir', 'pfsMerged/{date}/{visit}' ],
             filename_format = 'pfsMerged_PFS_{visit}_{run_}.fits',
             identity = lambda data:
-                SimpleNamespace(visit=data[list(data.keys())[0]].observations.visit[0]),
+                SimpleNamespace(visit=data.identity.visit),
             load = load_PfsMerged,
         ),
         

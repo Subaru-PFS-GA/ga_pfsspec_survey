@@ -374,7 +374,7 @@ class PfsSpectrumReader(SpectrumReader):
         flux_err = np.sqrt(data.variance[index])
         flux_sky = data.sky[index]
 
-        mask = data.mask[index].astype(np.uint64)
+        mask = data.mask[index].astype(np.uint32)
         
         # TODO: covariances? norm?
         # data.covar - (nfiber, 3, nwave) flux covariance band matrix, still all nan
