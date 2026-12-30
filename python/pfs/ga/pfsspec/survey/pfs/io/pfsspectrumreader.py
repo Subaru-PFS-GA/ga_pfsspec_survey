@@ -229,6 +229,7 @@ class PfsSpectrumReader(SpectrumReader):
         # nJy -> erg s-1 cm-2 A-1
         flux = 1e-32 * Physics.fnu_to_flam(wave, data.fluxTable.flux)
         flux_err = 1e-32 * Physics.fnu_to_flam(wave, data.fluxTable.error)
+        raise NotImplementedError('flux_sky extraction not implemented yet.')
         flux_sky = None
         mask = data.fluxTable.mask
 
@@ -293,6 +294,7 @@ class PfsSpectrumReader(SpectrumReader):
 
         spec.spectrograph = pfsConfig.spectrograph[index]
         spec.fiberid = pfsConfig.fiberId[index]
+        spec.fiber_status = FiberStatus(int(pfsConfig.fiberStatus[index]))
 
         if spec.target is None:
             spec.target = Target(
@@ -418,7 +420,7 @@ class PfsSpectrumReader(SpectrumReader):
         spec.wave_edges = Binning.find_wave_edges(spec.wave)
         spec.flux = flux[wave_mask]
         spec.flux_err = flux_err[wave_mask]
-        self.flux_sky = flux_sky[wave_mask] if flux_sky is not None else None
+        spec.flux_sky = flux_sky[wave_mask] if flux_sky is not None else None
         spec.mask = mask[wave_mask]
 
         # Make sure pixels with nan and inf are masked

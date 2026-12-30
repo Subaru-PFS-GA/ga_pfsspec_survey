@@ -33,6 +33,7 @@ class PfsSpectrum(SurveySpectrum):
             self.catid = None
             self.spectrograph = None
             self.fiberid = None
+            self.fiber_status = None        # FiberStatus, None if not known
             self.observations = None
         else:
             self.target = orig.target
@@ -40,6 +41,7 @@ class PfsSpectrum(SurveySpectrum):
             self.catid = orig.catid
             self.spectrograph = orig.spectrograph
             self.fiberid = orig.fiberid
+            self.fiber_status = orig.fiber_status
             self.observations = safe_deep_copy(orig.observations)
 
     def get_param_names(self):
@@ -65,6 +67,13 @@ class PfsSpectrum(SurveySpectrum):
     
     def get_mask_bits(self, mask_flags):
         mask_flags = set(mask_flags)
+
+        # Do not ignore flags that are not defined, these are usually typos in the configuration
+        unknown_flags = mask_flags - set(self.mask_flags.values())
+        if len(unknown_flags) > 0:
+            raise ValueError(f'Unknown mask flags {sorted(unknown_flags)}, the spectrum only defines '
+                             f'{sorted(self.mask_flags.values())}.')
+
         max_bit = max(self.mask_flags.keys())
         
         mask_bits = 0
