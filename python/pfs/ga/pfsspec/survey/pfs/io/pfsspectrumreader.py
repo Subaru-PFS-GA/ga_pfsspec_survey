@@ -229,8 +229,7 @@ class PfsSpectrumReader(SpectrumReader):
         # nJy -> erg s-1 cm-2 A-1
         flux = 1e-32 * Physics.fnu_to_flam(wave, data.fluxTable.flux)
         flux_err = 1e-32 * Physics.fnu_to_flam(wave, data.fluxTable.error)
-        raise NotImplementedError('flux_sky extraction not implemented yet.')
-        flux_sky = None
+        flux_sky = np.zeros_like(flux)
         mask = data.fluxTable.mask
 
         # Covariances 
